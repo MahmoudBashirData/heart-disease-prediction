@@ -8,7 +8,7 @@ Graduation project. A machine learning model that predicts the presence of heart
 | --- | --- |
 | `train_model.py` | Trains an XGBoost classifier. Label-encodes categorical columns, splits 80/20, tunes with 5-fold GridSearchCV (n_estimators, max_depth, learning_rate, subsample, colsample_bytree), reports accuracy and ROC AUC, then saves the model. |
 | `heart.csv` | Training data: UCI-style heart disease dataset (age, sex, chest pain type, resting blood pressure, cholesterol, fasting blood sugar, resting ECG, max heart rate, exercise angina, ST depression, slope, ca, thal). The target `num` is turned into binary (0 = no disease, 1 = disease). |
-| `heart_model.joblib`, `encoders.joblib`, `scaler.joblib` | Saved trained model and preprocessing objects. |
+| `heart_model.joblib`, `encoders.joblib` | Created by `train_model.py` (not stored in this repo, run the training step below to generate them). |
 | `api_predict.py` | Flask REST API (`POST /predict`) that returns a prediction and a probability for one or more patients. |
 | `dashboard_heart.html` | Standalone Arabic analytics dashboard (Chart.js) for the heart disease data. |
 | `HeartWise AI/` | Web app (React, TypeScript, Vite, Tailwind, Hono on Cloudflare Workers) with a patient input form, results display and history page. |
@@ -22,7 +22,7 @@ pip install pandas scikit-learn xgboost joblib
 python train_model.py
 ```
 
-Start the API:
+Start the API (after training, so the model files exist):
 
 ```
 pip install flask flask-cors
